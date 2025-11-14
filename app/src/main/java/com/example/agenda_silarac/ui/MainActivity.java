@@ -26,13 +26,11 @@ import com.google.android.material.tabs.TabLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-// ==============================================
-// MODIFICADO: Ahora implementa OnDeleteClickListener también
-// ==============================================
+
 public class MainActivity extends AppCompatActivity implements
         TaskListAdapter.OnStatusChangedListener,
         TaskListAdapter.OnDetailsClickListener,
-        TaskListAdapter.OnDeleteClickListener { // Añadido
+        TaskListAdapter.OnDeleteClickListener {
 
     private TaskViewModel mTaskViewModel;
     private TaskListAdapter mAdapter;
@@ -51,9 +49,6 @@ public class MainActivity extends AppCompatActivity implements
 
         // 2. Configurar RecyclerView
         RecyclerView recyclerView = findViewById(R.id.recycler_view_tasks);
-        // ==============================================
-        // MODIFICADO: Pasar 'this' para los tres listeners
-        // ==============================================
         mAdapter = new TaskListAdapter(this, this, this, this);
         recyclerView.setAdapter(mAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -195,17 +190,12 @@ public class MainActivity extends AppCompatActivity implements
         builder.show();
     }
 
-    // ==============================================
-    // NUEVO: Implementación del listener del Adapter para borrar
-    // ==============================================
+
     @Override
     public void onDeleteClick(TareaConEstado tareaConEstado) {
         showConfirmDeleteDialog(tareaConEstado);
     }
 
-    // ==============================================
-    // NUEVO: Diálogo de Confirmación de Borrado
-    // ==============================================
     private void showConfirmDeleteDialog(TareaConEstado tareaConEstado) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Confirmar Borrado");

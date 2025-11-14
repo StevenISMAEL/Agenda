@@ -4,7 +4,7 @@ import androidx.room.Entity;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-// Requisito d) Tabla de estados
+// Tabla de estados
 @Entity(
         tableName = "estados",
         indices = {@Index(value = {"nombre"}, unique = true)} // Asegura que "Pendiente" etc. sean únicos

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Este es el layout para cada tarjeta en el RecyclerView --><com.google.android.material.card.MaterialCardView
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -11,7 +11,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- IDs que coinciden con TaskListAdapter.java --><TextView
+        <TextView
         android:id="@+id/text_view_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -47,9 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp" />
 
-        <!-- ============================================== -->
-        <!-- NUEVO: LinearLayout para agrupar botones -->
-        <!-- ============================================== -->
+
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -64,7 +62,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:text="Borrar"
-                android:textColor="?attr/colorError" /> <!-- Color rojo del tema -->
+                android:textColor="?attr/colorError" />
 
             <Button
                 android:id="@+id/button_view_details"

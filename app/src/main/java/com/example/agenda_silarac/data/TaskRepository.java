@@ -39,9 +39,7 @@ public class TaskRepository {
         });
     }
 
-    // ==============================================
-    // NUEVO: Método para borrar una tarea
-    // ==============================================
+
     public void deleteTarea(Tarea tarea) {
         AppDatabase.databaseWriteExecutor.execute(() -> {
             mTaskDao.deleteTarea(tarea);

@@ -12,7 +12,7 @@ import androidx.room.Update;
 import java.util.List;
 
 @Dao
-public interface TaskDao { // Nota: Esta es una INTERFAZ, no una clase
+public interface TaskDao {
 
     // --- Operaciones de Tarea ---
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -21,9 +21,7 @@ public interface TaskDao { // Nota: Esta es una INTERFAZ, no una clase
     @Update
     void updateTarea(Tarea tarea);
 
-    // ==============================================
-    // NUEVO: Método para borrar una tarea
-    // ==============================================
+
     @Delete
     void deleteTarea(Tarea tarea);
 

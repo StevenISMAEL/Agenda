@@ -1,24 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--
-      El tema base de tu aplicación (esto ya debería existir).
-      Asegúrate de que el "parent" sea un tema de MaterialComponents.
-    -->
+
     <style name="Theme.Agenda_silarac" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Atributos del tema primario, como colorPrimary -->
-        <!-- (Asegúrate de tener estos colores en res/values/colors.xml) -->
         <item name="colorPrimary">@color/purple_500</item>
         <item name="colorPrimaryVariant">@color/purple_700</item>
         <item name="colorOnPrimary">@color/white</item>
-        <!-- ... otros atributos ... -->
     </style>
 
-    <!--
-       ===============================================
-       ESTILOS QUE FALTABAN (Añadir esto)
-       Estos son los estilos que causan el error de compilación.
-       ===============================================
-    -->
+
     <style name="Theme.Agenda_silarac.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
     <style name="Theme.Agenda_silarac.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />

@@ -5,7 +5,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-// Requisito a) y d) Tabla de tareas
+//Tabla de tareas
 @Entity(
         tableName = "tareas",
         indices = {@Index(value = {"estadoFkId"})}, // Índice para la llave foránea

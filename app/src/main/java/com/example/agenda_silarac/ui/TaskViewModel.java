@@ -19,10 +19,8 @@ public class TaskViewModel extends AndroidViewModel {
     private TaskRepository mRepository;
     private LiveData<List<Estado>> mAllEstados;
 
-    // (Requisito c) Filtro para las tareas
     private MutableLiveData<Integer> mStatusFilterId = new MutableLiveData<>();
 
-    // Usamos Transformations.switchMap para que mFilteredTasks reaccione
     private LiveData<List<TareaConEstado>> mFilteredTasks;
 
 
@@ -31,13 +29,12 @@ public class TaskViewModel extends AndroidViewModel {
         mRepository = new TaskRepository(application);
         mAllEstados = mRepository.getAllEstados();
 
-        // Cuando mStatusFilterId cambia, se llama a getTareasPorEstado
         mFilteredTasks = Transformations.switchMap(mStatusFilterId, statusId -> {
             return mRepository.getTareasPorEstado(statusId);
         });
     }
 
-    // --- GETTERS (La UI observa estos) ---
+    // --- GETTERS ---
 
     public LiveData<List<Estado>> getAllEstados() {
         return mAllEstados;
@@ -50,14 +47,14 @@ public class TaskViewModel extends AndroidViewModel {
     // --- ACCIONES (La UI llama a estos) ---
 
     /**
-     * (Requisito c) Actualiza el filtro.
+     * Actualiza el filtro.
      */
     public void setStatusFilter(int statusId) {
         mStatusFilterId.setValue(statusId);
     }
 
     /**
-     * (Requisito a) Registra una nueva tarea
+     * Registra una nueva tarea
      */
     public void addTarea(String titulo, String desc, String fecha, String lugar, int estadoId) {
         Tarea newTarea = new Tarea(fecha, titulo, desc, lugar, estadoId);
@@ -65,7 +62,7 @@ public class TaskViewModel extends AndroidViewModel {
     }
 
     /**
-     * (Requisito b) Cambia el estado de una tarea existente
+     *  Cambia el estado de una tarea existente
      */
     public void changeTaskStatus(Tarea tarea, int newStatusId) {
         tarea.estadoFkId = newStatusId; // Modifica el objeto

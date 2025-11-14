@@ -42,22 +42,22 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    // --- AÑADIR ESTAS LÍNEAS ---
+
 
     // Room (Base de Datos)
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
-    // Esta es la línea correcta para proyectos Java:
-    annotationProcessor("androidx.room:room-compiler:$roomVersion")
-    // NO AÑADIR la línea "ksp(...)"
 
-    // Lifecycle (ViewModel y LiveData)
+    annotationProcessor("androidx.room:room-compiler:$roomVersion")
+
+
+
     val lifecycleVersion = "2.7.0"
     implementation("androidx.lifecycle:lifecycle-viewmodel:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-livedata:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-common-java8:$lifecycleVersion")
 
-    // RecyclerView y CardView (para las listas)
+
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("androidx.cardview:cardview:1.0.0")
 

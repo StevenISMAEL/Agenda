@@ -31,9 +31,6 @@ public class TaskListAdapter extends RecyclerView.Adapter<TaskListAdapter.TaskVi
         void onDetailsClick(TareaConEstado tareaConEstado);
     }
 
-    // ==============================================
-    // NUEVO: Interfaz para el botón de borrar
-    // ==============================================
     public interface OnDeleteClickListener {
         void onDeleteClick(TareaConEstado tareaConEstado);
     }
@@ -51,18 +48,16 @@ public class TaskListAdapter extends RecyclerView.Adapter<TaskListAdapter.TaskVi
 
     private boolean mIsBinding = false;
 
-    // ==============================================
-    // CONSTRUCTOR MODIFICADO: Ahora recibe los tres listeners
-    // ==============================================
+
     public TaskListAdapter(Context context,
                            OnStatusChangedListener statusListener,
                            OnDetailsClickListener detailsListener,
-                           OnDeleteClickListener deleteListener) { // Añadido
+                           OnDeleteClickListener deleteListener) {
         mInflater = LayoutInflater.from(context);
         mContext = context;
         mStatusListener = statusListener;
         mDetailsListener = detailsListener;
-        mDeleteListener = deleteListener; // Inicializar nuevo listener
+        mDeleteListener = deleteListener;
 
         mSpinnerAdapter = new ArrayAdapter<>(mContext, android.R.layout.simple_spinner_item, mEstadoNombres);
         mSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -111,7 +106,7 @@ public class TaskListAdapter extends RecyclerView.Adapter<TaskListAdapter.TaskVi
         private final TextView itemFecha;
         private final Spinner itemSpinnerEstado;
         private final Button itemBtnDetails;
-        private final Button itemBtnDelete; // NUEVO: Botón de borrar
+        private final Button itemBtnDelete;
 
         public TaskViewHolder(View itemView) {
             super(itemView);
@@ -121,7 +116,7 @@ public class TaskListAdapter extends RecyclerView.Adapter<TaskListAdapter.TaskVi
             itemFecha = itemView.findViewById(R.id.text_view_fecha);
             itemSpinnerEstado = itemView.findViewById(R.id.spinner_change_status);
             itemBtnDetails = itemView.findViewById(R.id.button_view_details);
-            itemBtnDelete = itemView.findViewById(R.id.button_delete_task); // NUEVO: Inicializar el botón
+            itemBtnDelete = itemView.findViewById(R.id.button_delete_task);
 
             itemSpinnerEstado.setAdapter(mSpinnerAdapter);
         }
@@ -170,9 +165,7 @@ public class TaskListAdapter extends RecyclerView.Adapter<TaskListAdapter.TaskVi
                 }
             });
 
-            // ==============================================
-            // NUEVO: Listener para el botón de "Borrar"
-            // ==============================================
+
             itemBtnDelete.setOnClickListener(v -> {
                 if (mDeleteListener != null) {
                     mDeleteListener.onDeleteClick(tareaConEstado);
